@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+backend/storage/
+backend/uploads/
+database.sqlite
+database.sqlite-*
+*.log
