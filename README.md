@@ -165,8 +165,9 @@ Returns:
 ```
 ai-code-reviewer/
 │
-├── backend/
-│   ├── src/
+├── api/                  # deployed to Vercel as a single serverless function
+│   ├── index.js          # serverless entry point (exports the Express app)
+│   ├── _lib/              # underscore prefix: Vercel won't treat these as functions
 │   │   ├── routes/
 │   │   ├── controllers/
 │   │   ├── services/
@@ -183,9 +184,25 @@ ai-code-reviewer/
 │   │   └── App.js
 │   └── package.json
 │
+├── vercel.json
 ├── database.sqlite
 └── README.md
 ```
+
+---
+
+## Deployment (Vercel, single project)
+
+Both apps deploy together as one Vercel project (`vercel.json` at the repo root):
+
+- `frontend/` is built with Vite and served as static output.
+- `api/index.js` is built as one serverless function; `/api/*` requests are rewritten to it, so the frontend calls a same-origin `/api` path (no separate backend URL needed).
+
+In the Vercel project's Environment Variables, set:
+- `AI_PROVIDER` (`gemini` or `openai`)
+- `GEMINI_API_KEY` or `OPENAI_API_KEY`
+
+**Known limitation:** the backend uses `node:sqlite` writing to a local file and stores cloned/uploaded repos on local disk. Vercel's serverless filesystem is read-only except `/tmp`, and `/tmp` is wiped between invocations — so on Vercel, the database and any in-progress review data do **not** persist between requests/cold starts. This setup is fine for demoing the deployment, but for real persistent use the DB and file storage would need to move to a hosted service (e.g. Turso/Postgres + S3/Vercel Blob).
 
 ---
 

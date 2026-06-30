@@ -1,8 +1,9 @@
 node_modules/
 dist/
 .env
-backend/storage/
-backend/uploads/
+api/storage/
+api/uploads/
 database.sqlite
 database.sqlite-*
 *.log
+.vercel

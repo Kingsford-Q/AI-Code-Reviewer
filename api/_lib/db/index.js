@@ -3,7 +3,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DB_PATH = path.join(__dirname, "..", "..", "..", "database.sqlite");
+// Vercel's filesystem is read-only except /tmp, and /tmp doesn't persist
+// across invocations — data resets on every cold start when deployed there.
+const DB_PATH = process.env.VERCEL
+  ? path.join("/tmp", "database.sqlite")
+  : path.join(__dirname, "..", "..", "..", "database.sqlite");
 
 export const db = new DatabaseSync(DB_PATH);
 db.exec("PRAGMA journal_mode = WAL;");
