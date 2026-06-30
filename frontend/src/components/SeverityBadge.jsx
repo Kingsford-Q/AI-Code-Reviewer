@@ -1,24 +1,20 @@
-const COLORS = {
-  high: "#dc2626",
-  medium: "#d97706",
-  low: "#2563eb",
+import { memo } from "react";
+import { AlertTriangle, AlertCircle, Info } from "lucide-react";
+
+const CONFIG = {
+  high: { icon: AlertTriangle, className: "badge badge-high" },
+  medium: { icon: AlertCircle, className: "badge badge-medium" },
+  low: { icon: Info, className: "badge badge-low" },
 };
 
-export default function SeverityBadge({ severity }) {
+function SeverityBadge({ severity }) {
+  const { icon: Icon, className } = CONFIG[severity] || CONFIG.low;
   return (
-    <span
-      style={{
-        backgroundColor: COLORS[severity] || "#6b7280",
-        color: "white",
-        borderRadius: "999px",
-        padding: "2px 10px",
-        fontSize: "0.75rem",
-        fontWeight: 600,
-        textTransform: "uppercase",
-        letterSpacing: "0.03em",
-      }}
-    >
+    <span className={className}>
+      <Icon size={12} strokeWidth={2.5} />
       {severity}
     </span>
   );
 }
+
+export default memo(SeverityBadge);

@@ -27,7 +27,7 @@ export async function uploadProject(file) {
   return handleResponse(response);
 }
 
-export async function getReview(analysisId) {
-  const response = await fetch(`${API_BASE_URL}/review/${analysisId}`);
+export async function getReview(analysisId, { signal } = {}) {
+  const response = await fetch(`${API_BASE_URL}/review/${analysisId}`, { signal });
   return handleResponse(response);
 }

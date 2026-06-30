@@ -111,7 +111,7 @@ export async function reviewFile(file, issues) {
   }
 }
 
-export function buildRepoSummary(fileReviews, totalIssues) {
+export function buildRepoSummary(fileCount, totalIssues) {
   const severityCounts = totalIssues.reduce(
     (counts, issue) => {
       counts[issue.severity] = (counts[issue.severity] || 0) + 1;
@@ -119,6 +119,6 @@ export function buildRepoSummary(fileReviews, totalIssues) {
     },
     { low: 0, medium: 0, high: 0 }
   );
-  return `Reviewed ${fileReviews.length} file(s) and found ${totalIssues.length} issue(s) ` +
+  return `Reviewed ${fileCount} file(s) and found ${totalIssues.length} issue(s) ` +
     `(${severityCounts.high} high, ${severityCounts.medium} medium, ${severityCounts.low} low severity).`;
 }

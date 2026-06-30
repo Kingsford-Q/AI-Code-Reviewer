@@ -21,7 +21,7 @@ Input a GitHub repository or uploaded project → analyze code → generate stru
 ### 2. Code Processing
 - Clone repository using Git
 - Extract and parse files
-- Filter supported languages (JS, TS, Python initially)
+- Filter supported languages: JS, TS, Python, Java, Kotlin, C#, Go, Ruby, PHP, C/C++, Swift, Rust, Scala, Objective-C, Dart
 
 ### 3. Static Analysis Engine
 Detect:
