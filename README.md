@@ -63,7 +63,7 @@ Displays:
 - Gemini API or OpenAI API
 
 ### Tools
-- simple-git (clone repos)
+- GitHub zipball download via `fetch` + adm-zip (fetch repos — avoids depending on a `git` binary, which isn't available in Vercel's serverless runtime)
 - multer (file upload)
 - eslint (optional static checks)
 
