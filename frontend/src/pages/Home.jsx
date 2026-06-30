@@ -62,8 +62,7 @@ export default function Home() {
         </div>
         <h1>AI Code Reviewer</h1>
         <p className="subtitle">
-          Paste a GitHub repository URL or drop a ZIP to get an automated, senior-level review —
-          bugs, security risks, and style issues explained in plain language.
+          Paste a GitHub repository URL or drop a ZIP to get an automated, senior-level review         bugs, security risks, and style issues explained in plain language.
         </p>
       </div>
 
@@ -73,7 +72,7 @@ export default function Home() {
             <Code2 size={20} />
           </div>
           <h2>Analyze a GitHub repo</h2>
-          <p className="card-hint">Public repositories only — we clone a shallow copy to scan.</p>
+          <p className="card-hint">Public repositories only: we clone a shallow copy to scan.</p>
           <input
             type="url"
             placeholder="https://github.com/owner/repo.git"
